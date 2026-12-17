@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодняя открытка из вашего фото</title>
+<meta name="claude:search" content="Страница с промптом для ChatGPT, который превращает семейное фото в новогоднюю открытку в технике пастели. Здесь можно скопировать промпт одной кнопкой, сохранить открытки-референсы и прочитать пошаговую инструкцию. Тёмно-синяя праздничная страница с кремовыми карточками и рисованными открытками.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b2a4a;--bg2:#22355a;--cream:#f6efe2;--ink:#26324a;--gold:#f2c46d;--red:#b3402e;--soft:#c9d3e6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(ellipse at 50% 0%,#2b4170 0%,transparent 60%)}
+main{max-width:980px;margin:0 auto;padding:40px 18px 70px}
+h1{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 14px;text-align:center}
+h1 span{color:var(--gold)}
+.lead{text-align:center;color:var(--soft);margin:0 auto 30px;max-width:620px}
+h2{font-weight:800;font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 16px}
+section{margin-top:52px}
+.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.refs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.refs button{all:unset;cursor:pointer;display:block;background:#fbf7ef;padding:7px;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .2s}
+.refs button:nth-child(odd){transform:rotate(-1.5deg)}.refs button:nth-child(even){transform:rotate(1.5deg)}
+.refs button:hover,.refs button:focus-visible{transform:rotate(0) scale(1.03);outline:3px solid var(--gold);outline-offset:3px}
+.refs img{display:block;width:100%;border-radius:2px}
+.hint{color:var(--soft);font-size:15px;margin:18px 0 0;text-align:center}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{display:flex;gap:16px;align-items:flex-start;background:var(--bg2);border-radius:10px;padding:16px 18px}
+.n{flex:0 0 40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--gold)}
+.card{background:var(--cream);color:var(--ink);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(38,50,74,.15)}
+.bar strong{font-size:17px}
+.copy{font:700 16px Montserrat,sans-serif;border:0;border-radius:999px;background:var(--red);color:#fff;padding:12px 22px;min-height:44px;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.copy.ok{background:#3c7a4f}
+pre{margin:0;padding:18px;white-space:pre-wrap;font:15px/1.55 Montserrat,sans-serif;max-height:460px;overflow:auto}
+.print{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.print{grid-template-columns:minmax(0,1fr)}}
+.print div{background:var(--bg2);border-radius:10px;padding:16px 18px}
+.print b{display:block;color:var(--gold);font-size:20px}
+.cta{display:block;width:max-content;margin:22px auto 0}
+#box{position:fixed;inset:0;background:rgba(10,16,30,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:18px;z-index:9}
+#box.on{display:flex}
+#box img{max-width:100%;max-height:80vh;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#box p{margin:0;color:var(--soft);font-size:15px;text-align:center}
+#close{font:700 16px Montserrat,sans-serif;background:var(--cream);color:var(--ink);border:0;border-radius:999px;padding:12px 24px;min-height:44px;cursor:pointer}
+.toast{color:var(--soft);font-size:14px;padding:0 18px 14px;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Новогодняя открытка<br><span>из вашего семейного фото</span></h1>
+<p class="lead">Промпт, открытки-референсы и короткая инструкция — всё здесь. Нажмите на открытку, чтобы открыть её в полном размере.</p>
+
+<div class="refs" id="refs">
+ <button type="button" data-i="0"><img src="ref-1.jpg" alt="Открытка-референс: семья с букетом"></button>
+ <button type="button" data-i="1"><img src="ref-2.jpg" alt="Открытка-референс: мама с дочкой и какао"></button>
+ <button type="button" data-i="2"><img src="ref-3.jpg" alt="Открытка-референс: сёстры с бенгальским огнём"></button>
+ <button type="button" data-i="3"><img src="ref-4.jpg" alt="Открытка-референс: подружки с подарком"></button>
+</div>
+<p class="hint">Чтобы сохранить: на телефоне нажмите на открытку и удерживайте → «Сохранить изображение». На компьютере — правой кнопкой мыши → «Сохранить картинку как».</p>
+
+<section>
+<h2>Как сделать открытку</h2>
+<ol class="steps">
+ <li><span class="n">1</span><div><b>Сохраните открытку-референс</b>, которая нравится больше всего. С ней стиль держится лучше.</div></li>
+ <li><span class="n">2</span><div><b>Откройте ChatGPT</b> и загрузите <b>сначала референс, потом своё фото</b>. Порядок важен: первое изображение промпт считает образцом стиля.</div></li>
+ <li><span class="n">3</span><div><b>Вставьте промпт</b> и отправьте. Открытка появится сразу.</div></li>
+ <li><span class="n">4</span><div><b>Следующие открытки</b> делайте в том же чате: загрузите новое фото и попросите сделать открытку по тем же правилам — промпт заново вставлять не нужно.</div></li>
+</ol>
+</section>
+
+<section id="prompt-section">
+<h2>Промпт</h2>
+<div class="card">
+ <div class="bar"><strong>Полный промпт</strong><button class="copy" type="button" data-copy="prompt">Скопировать промпт</button></div>
+ <div class="toast" id="toast-prompt"></div>
+ <pre id="prompt">НОВОГОДНЯЯ ОТКРЫТКА ПО МОЕМУ ФОТО
+
+Что я прикладываю:
+• Изображение 1 — открытка-референс. Бери из неё только художественный стиль.
+• Изображение 2 — фотография людей (и питомцев), для которых нужна открытка.
+
+Задача: нарисуй новую новогоднюю открытку с людьми с моей фотографии так, будто её нарисовал тот же художник, что и референс. Сразу создай изображение, без описаний и уточняющих вопросов.
+
+СТИЛЬ — повтори референс
+Перенеси с референса:
+— технику: масляная пастель и цветные карандаши по тонированной бумаге; видны штрихи мелка, зерно бумаги просвечивает сквозь цвет везде — в фоне, одежде, волосах и на коже. Штрих — как мелок по бумаге, а не как вышивка или нитки;
+— пропорции: лёгкая книжная стилизация, головы чуть крупнее реальных, но без огромных мультяшных глаз;
+— цвет: приглушённые тёплые «бумажные» оттенки, тёплая персиковая кожа.
+Не копируй с референса людей, позы, одежду и сюжет.
+
+ЛИЦА — НАИВНЫЕ И НЕЖНЫЕ (это главное правило)
+Лица стилизованные, как в книжной иллюстрации; настроение у всех спокойное, тёплое и лёгкое, как на классической открытке:
+— ракурс: головы повёрнуты на три четверти, а не строго анфас;
+— взгляд: мягкий и спокойный — друг на друга или мечтательно вверх, а не в камеру;
+— глаза: чёрные блестящие овалы с заметным белым бликом, верхнее веко подчёркнуто тёмной линией с одной-двумя ресничками у внешнего уголка; глаза выразительные, но не огромные;
+— нос: простой, но с читаемой формой в повороте (чуть округлый кончик, намечен одной линией);
+— рот: лёгкая нежная улыбка одной линией; даже если на фото гримаса или губы бантиком — рисуй спокойную улыбку;
+— никакой комичности: без косых хитрых взглядов, надутых губ, подмигиваний и гримас;
+— румянец: крупные круглые пятна на обеих щеках;
+— у пожилых допустимы 2–3 тонкие лёгкие линии у глаз и губ — для характера, без реалистичных морщин;
+— кожа: одна тёплая заливка с фактурой мелка, без фотографических теней и пор.
+У каждого человека своя форма лица.
+
+КОНТУР И КОНТРАСТ
+— Тонкий тёмно-коричневый контур по краям лиц, рук, одежды и волос, как карандашная обводка.
+— Чёткие отдельные штрихи мелка в волосах, бахроме, вязке — а не размытая ворсистая масса.
+— Контраст: глубокий тёмный фон, а светлые кремовые и белые вещи (шаль, свитер, ленты, надпись) «светятся» на нём.
+
+ЛЮДИ — УЗНАВАЕМОСТЬ ЧЕРЕЗ ДЕТАЛИ
+Узнаваемость передавай не прорисовкой лица, а приметами: цвет и длина волос, причёска, пробор, седина, очки (их форма и цвет), украшения, усы и борода, разница в росте, позы и кто кого обнимает. Питомцу сохрани породу, окрас и длину шерсти, но рисуй его в том же упрощённом стиле: шерсть штрихами мелка, а не реалистичным мехом. Персонажей столько же, сколько на фото: никого не добавляй и не теряй.
+
+СЦЕНА — МОМЕНТ, А НЕ ПОЗИРОВАНИЕ
+— Это не портрет на камеру, а тихий тёплый момент: люди нежно смотрят друг на друга или мечтательно вверх.
+— Люди близко друг к другу: обнимаются, касаются головами, кладут руку на плечо.
+— Одежда с фактурным узором: скандинавские снежинки, косы, бахрома — чтобы иллюстрацию хотелось разглядывать.
+— Одна главная праздничная вещь в руках, ближе к центру: подарок с бантом, кружки какао, бенгальский огонь, фонарик или букет из еловых веток — выбери то, что подходит этим людям.
+— Одежда: уютный трикотаж, шарфы, шали, варежки, пальто; у каждого своя, в гармонии с фоном.
+— Не больше 1–2 мелких дополнительных деталей (звёздочки, еловая ветка, ёлочная игрушка).
+
+КОМПОЗИЦИЯ
+— Вертикальный формат 2:3, крупный план: люди по пояс или по грудь, занимают нижние две трети и уходят за нижний край.
+— Фон однотонный, глубокий и приглушённый (тёмно-синий, хвойный, сине-зелёный или винный — выбери под одежду), с фактурой бумаги, без интерьера и пейзажа.
+— Без рамок, полей и мокапа: только сама иллюстрация на весь кадр.
+
+НАДПИСЬ
+Вверху, над головами: «С Новым годом!» — крупная кремовая рукописная каллиграфия с контрастом тонких и толстых линий, будто написанная той же пастелью. Рядом маленькое сердечко или золотая звезда и несколько золотых точек-искорок. Проверь написание каждой буквы. Надпись не заходит на лица.
+
+НЕЛЬЗЯ
+Фотореализм, реалистичные лица и морщины, фотографические тени на лицах, одинаковые лица-шаблоны, взгляд всех персонажей прямо в камеру, размытая «войлочная» фактура без штрихов, низкий контраст, реалистичная шерсть, 3D, глянец, гладкие цифровые заливки, вектор, аниме, неон, градиенты, размытый фон, лишние пальцы и искажённые руки, ошибки в тексте, водяные знаки.
+
+ПРИОРИТЕТЫ
+1. Стиль референса: наивные, но живые лица, контур, контраст. Если мои описания расходятся с референсом — следуй референсу.
+2. Узнаваемость через приметы: волосы, очки, одежда, позы.
+3. Одинаковая манера на всех открытках.
+4. Красивая надпись без ошибок.</pre>
+</div>
+</section>
+
+<section>
+<h2>Печать</h2>
+<div class="print">
+ <div><b>Формат А6</b>10,5 × 14,8 см — классический размер открытки.</div>
+ <div><b>Матовая бумага</b>Плотная, матовая или фактурная — пастель на ней смотрится живее, чем на глянце.</div>
+ <div><b>Качества хватит</b>Картинки из ChatGPT достаточно для печати в формате А6.</div>
+</div>
+</section>
+</main>
+
+<div id="box" role="dialog" aria-modal="true" aria-label="Открытка в полном размере">
+ <img id="big" alt="">
+ <p>Нажмите и удерживайте, чтобы сохранить</p>
+ <button id="close" type="button">Закрыть</button>
+</div>
+
+<script>
+{
+const refs=[...document.querySelectorAll('#refs button')];
+const box=document.getElementById('box'),big=document.getElementById('big');
+const open=b=>{const im=b.querySelector('img');big.src=im.src;big.alt=im.alt;box.classList.add('on');document.getElementById('close').focus()};
+const shut=()=>box.classList.remove('on');
+refs.forEach(b=>b.addEventListener('click',()=>open(b)));
+document.getElementById('close').addEventListener('click',shut);
+box.addEventListener('click',e=>{if(e.target===box)shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+const fallback=text=>{const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok};
+const selectText=el=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)};
+document.querySelectorAll('.copy').forEach(btn=>{
+ const id=btn.dataset.copy,src=document.getElementById(id),toast=document.getElementById('toast-'+id),label=btn.textContent;
+ btn.addEventListener('click',async()=>{
+  const text=src.textContent;let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){ok=fallback(text)}
+  if(ok){btn.textContent='Скопировано ✓';btn.classList.add('ok');toast.style.display='none';setTimeout(()=>{btn.textContent=label;btn.classList.remove('ok')},2200)}
+  else{selectText(src);toast.textContent='Текст выделен — скопируйте его вручную.';toast.style.display='block'}
+ });
+});
+}
+</script>
+</body>
+</html>
